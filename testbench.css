@@ -195,9 +195,9 @@ a:focus-visible {
 }
 
 .hero {
-  width: 64vw;
+  width: 54.4vw;         /* 85% of the previous 64vw; ratio stays 16:9 */
   margin: 0 auto;
-  aspect-ratio: 16 / 7.65; /* 16:9 at 85% height */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--tile);
   border-radius: var(--radius);
@@ -228,12 +228,12 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2vw;
-  width: 76vw;
+  width: 64.9vw;         /* each image 85% of its previous 37vw; ratio stays 1:1 */
   margin: var(--space) auto 0;
 }
 
 .gallery figure {
-  aspect-ratio: 1 / 0.85; /* square at 85% height */
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: var(--tile);
   border-radius: var(--radius);
@@ -252,22 +252,30 @@ a:focus-visible {
 }
 
 @media (max-width: 800px), (orientation: portrait) {
-  .hero,
-  .text-col,
-  .gallery {
+  .text-col {
     width: auto;
     margin-left: var(--pad-x);
     margin-right: var(--pad-x);
   }
 
-  /* Stacked, same width as the hero, centred */
+  /* Images are 85% of the content column width, centred; ratios unchanged */
+  .hero {
+    width: calc((100vw - 2 * var(--pad-x)) * 0.85);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .gallery {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 6vw;
+    width: auto;
+    margin-left: var(--pad-x);
+    margin-right: var(--pad-x);
   }
 
   .gallery figure {
-    width: 100%;
+    width: 85%;
   }
 }
