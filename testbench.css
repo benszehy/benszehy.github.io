@@ -267,28 +267,23 @@ a:focus-visible {
     margin-right: var(--pad-x);
   }
 
-  /* Single image is ~72% of the content column width, centred */
-  .project-page {
-    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.7225); /* 85% of the previous 85% */
-  }
-
+  /* Images fill the content column, same as the homepage tiles */
   .hero {
-    margin-left: auto;
-    margin-right: auto;
+    width: auto;
+    margin-left: var(--pad-x);
+    margin-right: var(--pad-x);
   }
 
   .gallery {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 6vw;
     width: auto;
     margin-left: var(--pad-x);
     margin-right: var(--pad-x);
   }
 
-  /* Squares keep the same height as the single image */
   .gallery figure {
-    width: var(--img-h);
+    width: 100%;
   }
 }
