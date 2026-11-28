@@ -1,157 +1,293 @@
-/* ------------------------------ */
-/* FONT FACES (Same as homepage) */
-/* ------------------------------ */
+/* ==========================================================================
+   Ben Sze – portfolio
+   Shared stylesheet for index.html and project.html
+   ========================================================================== */
 
-@font-face {
-  font-family: 'MyriadPro';
-  src: url('fonts/MyriadPro-Regular.woff2') format('woff2'),
-       url('fonts/MyriadPro-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
+/* ---------- Design tokens ---------- */
+:root {
+  /* Colour */
+  --black: #000000;
+  --grey: #aeaeae;
+  --line: #aeaeae;
+  --outline: 0.25px;     /* image outline thickness */
+  --tile: #fafafa;
+  --page: #ffffff;
+
+  /* Type: --fs-xl is the largest size on the site (Ben Sze, project page text).
+     --fs-sm is half of it (project title + description on the homepage).
+     12px floor keeps the small text readable on narrow windows. */
+  --fs-xl: clamp(20px, 1.35vw, 42px);
+  --fs-sm: max(12px, calc(var(--fs-xl) / 2));
+
+  /* Layout (all scale with the window) */
+  --pad-x: 6.3vw;        /* left/right page margin */
+  --header-top: 7.4vw;   /* space above "Ben Sze" */
+
+  /* ONE spacing value used everywhere:
+     - Ben Sze -> first image
+     - row of tiles -> next row, and column gaps
+     - last description -> bottom of page
+     - project page: image <-> text, title <-> text, text <-> image, last text -> bottom
+     (The small tile -> title -> description spacing on the homepage is separate.) */
+  --space: 5.7vw;
+  --radius: clamp(8px, 0.7vw, 18px);
 }
 
-@font-face {
-  font-family: 'MyriadPro';
-  src: url('fonts/MyriadPro-Bold.woff2') format('woff2'),
-       url('fonts/MyriadPro-Bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
+/* Mobile / H5 / any vertical window */
+@media (max-width: 800px), (orientation: portrait) {
+  :root {
+    --fs-xl: clamp(22px, 5.6vw, 40px);
+    --pad-x: 10vw;
+    --header-top: 18vw;
+    --space: 13vw;
+    --radius: 3vw;
+  }
 }
 
-@font-face {
-  font-family: 'MyriadProCondensed';
-  src: url('fonts/MyriadPro-Cond.woff2') format('woff2'),
-       url('fonts/MyriadPro-Cond.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
+/* ---------- Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@font-face {
-  font-family: 'MyriadProCondensed';
-  src: url('fonts/MyriadPro-BoldCond.woff2') format('woff2'),
-       url('fonts/MyriadPro-BoldCond.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
+html {
+  -webkit-text-size-adjust: 100%;
 }
-
-/* ------------------------------ */
-/* GLOBAL */
-/* ------------------------------ */
 
 body {
-    margin: 0;
-    padding: 0;
-    background: white;
-    font-family: 'MyriadPro', sans-serif;
+  margin: 0;
+  background: var(--page);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ------------------------------ */
-/* MENU — identical to homepage */
-/* ------------------------------ */
-
-.menu {
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: "MyriadProCondensed", sans-serif;
-    font-weight: 700;
-    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
-    letter-spacing: 0.5px;
-
-    display: flex;
-    gap: 6px;
-    justify-content: center;
-
-    padding-top: 20px;
-    z-index: 999;
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+  font-weight: 400;
 }
 
-.menu a {
-    text-decoration: none;
-    color: black;
-    transition: color 0.2s ease;
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.menu a:hover,
-.menu a:active {
-    color: #FF5C00;
+/* ---------- Image outline ----------
+   Drawn as an inset shadow on an overlay, because browsers can't draw a CSS
+   border thinner than one physical pixel but can draw a fractional shadow.
+   Thickness is controlled by --outline in :root. */
+.project-tile,
+.hero,
+.gallery figure {
+  position: relative;
 }
 
-.menu span {
-    opacity: 0.5;
+.project-tile::after,
+.hero::after,
+.gallery figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--outline) var(--line);
+  pointer-events: none;
 }
 
-/* ------------------------------ */
-/* PROJECT CONTENT */
-/* ------------------------------ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-.project-wrapper {
-    margin-top: 100px; /* spacing under menu */
-    text-align: center;
-    padding: 20px;
+a:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 6px;
+}
+
+/* ---------- Header (identical position on every page) ---------- */
+.site-header {
+  padding: var(--header-top) var(--pad-x) var(--space);
+}
+
+.site-name {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  color: var(--black);
+}
+
+/* ==========================================================================
+   HOME  (index.html)
+   ========================================================================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space);
+  padding: 0 var(--pad-x) var(--space);
+  margin: 0;
+  list-style: none;
+}
+
+/* Whole card is one link: image, title and description all click through */
+.project-link {
+  display: block;
+}
+
+.project-tile {
+  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
+  overflow: hidden;
+  background: var(--tile);
+  border-radius: var(--radius);
+}
+
+/* Outline doubles in thickness on hover (no layout shift) */
+.project-link:hover .project-tile::after,
+.project-link:focus-visible .project-tile::after {
+  box-shadow: inset 0 0 0 calc(var(--outline) * 2) var(--line);
 }
 
 .project-title {
-    font-family: "MyriadProCondensed", sans-serif;
-    font-weight: 700;
-    font-size: clamp(2.5rem, 6vw, 6rem);
-    margin-bottom: 40px;
+  margin-top: 1.3vw;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  color: var(--black);
 }
 
-/* Center mockup image */
-.mockup-container {
-    width: 100%;
+.project-desc {
+  margin-top: 0.8vw;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+@media (max-width: 800px), (orientation: portrait) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .project-title {
+    margin-top: 4vw;
+  }
+
+  .project-desc {
+    margin-top: 2vw;
+  }
+}
+
+/* ==========================================================================
+   PROJECT PAGE  (project.html)
+   ========================================================================== */
+.project-page {
+  padding-bottom: var(--space);
+
+  /* Single image and the two squares share one height (--img-h).
+     The single image is 4:3 so its width is 4/3 of that height; each square
+     is 1:1 so its width equals it. Change --hero-w to resize all three. */
+  --hero-w: 54.4vw;
+  --img-h: calc(var(--hero-w) * 0.75);
+  --pair-gap: 2vw;
+}
+
+/* All text on this page is the largest size */
+.project-page h1,
+.project-page p {
+  font-size: var(--fs-xl);
+}
+
+.hero {
+  width: var(--hero-w);
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
+  overflow: hidden;
+  background: var(--tile);
+  border-radius: var(--radius);
+}
+
+/* Centred text column, left-aligned text */
+.text-col {
+  width: 48vw;
+  margin: 0 auto;
+}
+
+.intro {
+  margin-top: var(--space);
+}
+
+.page-title {
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.intro p {
+  margin-top: var(--space);
+  color: var(--grey);
+}
+
+/* Two images side by side */
+.gallery {
+  display: grid;
+  grid-template-columns: var(--img-h) var(--img-h);
+  gap: var(--pair-gap);
+  justify-content: center;
+  width: auto;
+  margin: var(--space) auto 0;
+}
+
+.gallery figure {
+  aspect-ratio: 1 / 1;   /* 1080 x 1080 */
+  overflow: hidden;
+  background: var(--tile);
+  border-radius: var(--radius);
+}
+
+.body-copy {
+  margin-top: var(--space);
+}
+
+.body-copy p {
+  color: var(--grey);
+}
+
+.body-copy p + p {
+  margin-top: 1.3em;
+}
+
+@media (max-width: 800px), (orientation: portrait) {
+  .text-col {
+    width: auto;
+    margin-left: var(--pad-x);
+    margin-right: var(--pad-x);
+  }
+
+  /* Single image is 85% of the content column width, centred */
+  .project-page {
+    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.85);
+  }
+
+  .hero {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gallery {
     display: flex;
-    justify-content: center;
-    margin-bottom: 40px;
-}
+    flex-direction: column;
+    align-items: center;
+    gap: 6vw;
+    width: auto;
+    margin-left: var(--pad-x);
+    margin-right: var(--pad-x);
+  }
 
-.mockup-container img {
-    width: clamp(250px, 40vw, 500px);
-    height: auto;
-}
-
-/* Hypothesis section */
-.text-section {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: left;
-    padding: 20px;
-}
-
-.text-section h2 {
-    font-family: "MyriadProCondensed", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.4rem, 2.5vw, 2rem);
-    margin-bottom: 10px;
-}
-
-.text-section p {
-    font-family: "MyriadPro", sans-serif;
-    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-    line-height: 1.6;
-}
-
-/* Text-section hyperlinks */
-.text-section a {
-    color: #FF5C00;
-    text-decoration: underline;
-    font-weight: 600; /* optional — remove if you want normal weight */
-    transition: opacity 0.2s ease;
-}
-
-.text-section a:hover {
-    opacity: 0.7;
-}
-
-.text-section a:active {
-    opacity: 0.5;
-}
-
-/* Very small screens */
-@media (max-width: 450px) {
-    .project-wrapper {
-        margin-top: 90px;
-    }
+  /* Squares keep the same height as the single image */
+  .gallery figure {
+    width: var(--img-h);
+  }
 }
