@@ -186,6 +186,13 @@ a:focus-visible {
    ========================================================================== */
 .project-page {
   padding-bottom: var(--space);
+
+  /* Single image and the two squares share one height (--img-h).
+     The single image is 4:3 so its width is 4/3 of that height; each square
+     is 1:1 so its width equals it. Change --hero-w to resize all three. */
+  --hero-w: 54.4vw;
+  --img-h: calc(var(--hero-w) * 0.75);
+  --pair-gap: 2vw;
 }
 
 /* All text on this page is the largest size */
@@ -195,7 +202,7 @@ a:focus-visible {
 }
 
 .hero {
-  width: 54.4vw;
+  width: var(--hero-w);
   margin: 0 auto;
   aspect-ratio: 4 / 3;   /* 1440 x 1080 */
   overflow: hidden;
@@ -218,17 +225,19 @@ a:focus-visible {
   line-height: 1.2;
 }
 
+/* Title sits close to its description, like the homepage cards */
 .intro p {
-  margin-top: var(--space);
+  margin-top: 1em;
   color: var(--grey);
 }
 
 /* Two images side by side */
 .gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw;
-  width: 64.9vw;
+  grid-template-columns: var(--img-h) var(--img-h);
+  gap: var(--pair-gap);
+  justify-content: center;
+  width: auto;
   margin: var(--space) auto 0;
 }
 
@@ -258,9 +267,12 @@ a:focus-visible {
     margin-right: var(--pad-x);
   }
 
-  /* Images are 85% of the content column width, centred; ratios unchanged */
+  /* Single image is 85% of the content column width, centred */
+  .project-page {
+    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.85);
+  }
+
   .hero {
-    width: calc((100vw - 2 * var(--pad-x)) * 0.85);
     margin-left: auto;
     margin-right: auto;
   }
@@ -275,7 +287,8 @@ a:focus-visible {
     margin-right: var(--pad-x);
   }
 
+  /* Squares keep the same height as the single image */
   .gallery figure {
-    width: 85%;
+    width: var(--img-h);
   }
 }
