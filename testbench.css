@@ -141,7 +141,7 @@ a:focus-visible {
 }
 
 .project-tile {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
   overflow: hidden;
   background: var(--tile);
   border-radius: var(--radius);
@@ -195,9 +195,9 @@ a:focus-visible {
 }
 
 .hero {
-  width: 54.4vw;         /* 85% of the previous 64vw; ratio stays 16:9 */
+  width: 54.4vw;
   margin: 0 auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
   overflow: hidden;
   background: var(--tile);
   border-radius: var(--radius);
@@ -228,12 +228,12 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2vw;
-  width: 64.9vw;         /* each image 85% of its previous 37vw; ratio stays 1:1 */
+  width: 64.9vw;
   margin: var(--space) auto 0;
 }
 
 .gallery figure {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 / 1;   /* 1080 x 1080 */
   overflow: hidden;
   background: var(--tile);
   border-radius: var(--radius);
