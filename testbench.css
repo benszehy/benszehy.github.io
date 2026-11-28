@@ -190,7 +190,7 @@ a:focus-visible {
   /* Single image and the two squares share one height (--img-h).
      The single image is 4:3 so its width is 4/3 of that height; each square
      is 1:1 so its width equals it. Change --hero-w to resize all three. */
-  --hero-w: 54.4vw;
+  --hero-w: 46.24vw;     /* 85% of the previous 54.4vw */
   --img-h: calc(var(--hero-w) * 0.75);
   --pair-gap: 2vw;
 }
@@ -267,9 +267,9 @@ a:focus-visible {
     margin-right: var(--pad-x);
   }
 
-  /* Single image is 85% of the content column width, centred */
+  /* Single image is ~72% of the content column width, centred */
   .project-page {
-    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.85);
+    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.7225); /* 85% of the previous 85% */
   }
 
   .hero {
