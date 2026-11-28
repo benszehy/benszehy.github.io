@@ -1,293 +1,43 @@
-/* ==========================================================================
-   Ben Sze – portfolio
-   Shared stylesheet for index.html and project.html
-   ========================================================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Idea of Verified Emails – Ben Sze</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-/* ---------- Design tokens ---------- */
-:root {
-  /* Colour */
-  --black: #000000;
-  --grey: #aeaeae;
-  --line: #aeaeae;
-  --outline: 0.25px;     /* image outline thickness */
-  --tile: #fafafa;
-  --page: #ffffff;
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Ben Sze</a></p>
+  </header>
 
-  /* Type: --fs-xl is the largest size on the site (Ben Sze, project page text).
-     --fs-sm is half of it (project title + description on the homepage).
-     12px floor keeps the small text readable on narrow windows. */
-  --fs-xl: clamp(20px, 1.35vw, 42px);
-  --fs-sm: max(12px, calc(var(--fs-xl) / 2));
+  <main class="project-page">
 
-  /* Layout (all scale with the window) */
-  --pad-x: 6.3vw;        /* left/right page margin */
-  --header-top: 7.4vw;   /* space above "Ben Sze" */
+    <figure class="hero">
+      <img src="recplaceholder.png" alt="Mobile mail app showing a list of verified government emails">
+    </figure>
 
-  /* ONE spacing value used everywhere:
-     - Ben Sze -> first image
-     - row of tiles -> next row, and column gaps
-     - last description -> bottom of page
-     - project page: image <-> text, title <-> text, text <-> image, last text -> bottom
-     (The small tile -> title -> description spacing on the homepage is separate.) */
-  --space: 5.7vw;
-  --radius: clamp(8px, 0.7vw, 18px);
-}
+    <section class="intro text-col">
+      <h1 class="page-title">The Idea of Verified Emails</h1>
+      <p>A look at an idea for digital letters sent by the government to one centralised app. Made with a conscious effort to keep an intuitive interface.</p>
+    </section>
 
-/* Mobile / H5 / any vertical window */
-@media (max-width: 800px), (orientation: portrait) {
-  :root {
-    --fs-xl: clamp(22px, 5.6vw, 40px);
-    --pad-x: 10vw;
-    --header-top: 18vw;
-    --space: 13vw;
-    --radius: 3vw;
-  }
-}
+    <div class="gallery">
+      <figure>
+        <img src="squareplaceholder.png" alt="Bottom navigation bar with Mail, Newsstand, Settings and search">
+      </figure>
+      <figure>
+        <img src="images/project-detail-2.png" alt="Settings screen showing a profile and account options">
+      </figure>
+    </div>
 
-/* ---------- Reset / base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+    <section class="body-copy text-col">
+      <p>Body text goes here. Use this space to explain the problem you set out to solve, who it is for, and why it matters.</p>
+      <p>Add a second paragraph for your process: the decisions you made, what you tried and dropped, and what you learned along the way.</p>
+    </section>
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+  </main>
 
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--black);
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 400;
-  font-size: var(--fs-xl);
-  line-height: 1.3;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-p,
-figure {
-  margin: 0;
-  font-weight: 400;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ---------- Image outline ----------
-   Drawn as an inset shadow on an overlay, because browsers can't draw a CSS
-   border thinner than one physical pixel but can draw a fractional shadow.
-   Thickness is controlled by --outline in :root. */
-.project-tile,
-.hero,
-.gallery figure {
-  position: relative;
-}
-
-.project-tile::after,
-.hero::after,
-.gallery figure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--outline) var(--line);
-  pointer-events: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 6px;
-}
-
-/* ---------- Header (identical position on every page) ---------- */
-.site-header {
-  padding: var(--header-top) var(--pad-x) var(--space);
-}
-
-.site-name {
-  font-size: var(--fs-xl);
-  line-height: 1.2;
-  color: var(--black);
-}
-
-/* ==========================================================================
-   HOME  (index.html)
-   ========================================================================== */
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space);
-  padding: 0 var(--pad-x) var(--space);
-  margin: 0;
-  list-style: none;
-}
-
-/* Whole card is one link: image, title and description all click through */
-.project-link {
-  display: block;
-}
-
-.project-tile {
-  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
-  overflow: hidden;
-  background: var(--tile);
-  border-radius: var(--radius);
-}
-
-/* Outline doubles in thickness on hover (no layout shift) */
-.project-link:hover .project-tile::after,
-.project-link:focus-visible .project-tile::after {
-  box-shadow: inset 0 0 0 calc(var(--outline) * 2) var(--line);
-}
-
-.project-title {
-  margin-top: 1.3vw;
-  font-size: var(--fs-sm);
-  line-height: 1.3;
-  color: var(--black);
-}
-
-.project-desc {
-  margin-top: 0.8vw;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--grey);
-}
-
-@media (max-width: 800px), (orientation: portrait) {
-  .projects {
-    grid-template-columns: 1fr;
-  }
-
-  .project-title {
-    margin-top: 4vw;
-  }
-
-  .project-desc {
-    margin-top: 2vw;
-  }
-}
-
-/* ==========================================================================
-   PROJECT PAGE  (project.html)
-   ========================================================================== */
-.project-page {
-  padding-bottom: var(--space);
-
-  /* Single image and the two squares share one height (--img-h).
-     The single image is 4:3 so its width is 4/3 of that height; each square
-     is 1:1 so its width equals it. Change --hero-w to resize all three. */
-  --hero-w: 54.4vw;
-  --img-h: calc(var(--hero-w) * 0.75);
-  --pair-gap: 2vw;
-}
-
-/* All text on this page is the largest size */
-.project-page h1,
-.project-page p {
-  font-size: var(--fs-xl);
-}
-
-.hero {
-  width: var(--hero-w);
-  margin: 0 auto;
-  aspect-ratio: 4 / 3;   /* 1440 x 1080 */
-  overflow: hidden;
-  background: var(--tile);
-  border-radius: var(--radius);
-}
-
-/* Centred text column, left-aligned text */
-.text-col {
-  width: 48vw;
-  margin: 0 auto;
-}
-
-.intro {
-  margin-top: var(--space);
-}
-
-.page-title {
-  color: var(--black);
-  line-height: 1.2;
-}
-
-.intro p {
-  margin-top: var(--space);
-  color: var(--grey);
-}
-
-/* Two images side by side */
-.gallery {
-  display: grid;
-  grid-template-columns: var(--img-h) var(--img-h);
-  gap: var(--pair-gap);
-  justify-content: center;
-  width: auto;
-  margin: var(--space) auto 0;
-}
-
-.gallery figure {
-  aspect-ratio: 1 / 1;   /* 1080 x 1080 */
-  overflow: hidden;
-  background: var(--tile);
-  border-radius: var(--radius);
-}
-
-.body-copy {
-  margin-top: var(--space);
-}
-
-.body-copy p {
-  color: var(--grey);
-}
-
-.body-copy p + p {
-  margin-top: 1.3em;
-}
-
-@media (max-width: 800px), (orientation: portrait) {
-  .text-col {
-    width: auto;
-    margin-left: var(--pad-x);
-    margin-right: var(--pad-x);
-  }
-
-  /* Single image is 85% of the content column width, centred */
-  .project-page {
-    --hero-w: calc((100vw - 2 * var(--pad-x)) * 0.85);
-  }
-
-  .hero {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .gallery {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6vw;
-    width: auto;
-    margin-left: var(--pad-x);
-    margin-right: var(--pad-x);
-  }
-
-  /* Squares keep the same height as the single image */
-  .gallery figure {
-    width: var(--img-h);
-  }
-}
+</body>
+</html>
